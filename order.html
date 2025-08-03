@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <script src="https://cdn.tailwindcss.com"></script>
+     <link rel="stylesheet" href="style.css">
+    <title>Place Order - Vanilla Bean</title>
+
+</head>
+<body>
+        
+<!-- Replace your existing header div with this -->
+<div class="bg-[#FBA6CC] h-20 flex items-center justify-between relative px-4">
+
+  <!-- Desktop Navigation (Left) -->
+  <div class="hidden md:flex text-xl font-medium cursor-pointer ">
+    <ul class="flex gap-x-6 font-serif">
+      <li class="hover:underline"><a href="index.html">Home</a></li>
+      <li class="hover:underline"><a href="#cakes">Menu</a></li>
+     <li class="hover:underline"><a href="about.html">About Us</a></li>
+    </ul>
+  </div>
+
+  <!-- Logo (Center) -->
+  <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-full cursor-pointer flex items-center">
+    <img src="./Images/logo-transparent.png" alt="Logo" class="h-[120%]">
+  </div>
+
+  <!-- Desktop Navigation (Right) -->
+  <div class="hidden md:flex text-xl font-medium cursor-pointer font-serif">
+    <ul class="flex gap-x-6">
+      <li class="hover:underline"><a href="https://www.instagram.com/the.vanilla.bean_/" target="_blank" >Social Media</a></li>
+      <li class="hover:underline"><a href="contact.html">Contact Us</a></li>
+      <li class="hover:underline cursor-pointer" onclick="showCartSummary()">
+<a href="order.html"> Order</a> <span id="cart-count" class="bg-red-500 text-white text-xs px-2 py-1 rounded-full ml-1">0</span>
+</li>
+    </ul>
+  </div>
+
+  <!-- Hamburger Menu Button -->
+  <div class="md:hidden p-4 cursor-pointer hamburger-btn z-50 relative">
+    <div class="h-0.5 w-6 my-1 bg-black hamburger-line"></div>
+    <div class="h-0.5 w-6 my-1 bg-black hamburger-line"></div>
+    <div class="h-0.5 w-6 my-1 bg-black hamburger-line"></div>
+  </div>
+
+  <!-- Tablet Navigation (visible on sm but hidden on md+) -->
+  <div class="hidden sm:flex md:hidden font-medium items-center text-lg cursor-pointer gap-x-6 p-4">
+    <p class="font-serif"><a href="contact.html" target="_blank">Contact Us</a></p>
+  </div>
+</div>
+
+<!-- Mobile Menu Overlay - Add this right after the header -->
+<div class="mobile-menu fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden">
+  <div class="bg-[#FBA6CC] w-64 h-full shadow-lg">
+    <div class="p-6 pt-24">
+      <nav class="space-y-6">
+        <a href="index.html" class="block text-xl font-serif hover:text-gray-700 transition-colors">
+          <i class="fas fa-home mr-3"></i>Home
+        </a>
+        <a href="#cakes" class="block text-xl font-serif hover:text-gray-700 transition-colors mobile-menu-link">
+          <i class="fas fa-utensils mr-3"></i>Menu
+        </a>
+        <a href="about.html" class="block text-xl font-serif hover:text-gray-700 transition-colors">
+          <i class="fas fa-info-circle mr-3"></i>About Us
+        </a>
+        <a href="https://www.instagram.com/the.vanilla.bean_/" target="_blank" class="block text-xl font-serif hover:text-gray-700 transition-colors">
+          <i class="fab fa-instagram mr-3"></i>Social Media
+        </a>
+        <a href="contact.html" class="block text-xl font-serif hover:text-gray-700 transition-colors">
+          <i class="fas fa-phone mr-3"></i>Contact Us
+        </a>
+        <button onclick="showCartSummary()" class="block text-xl font-serif hover:text-gray-700 transition-colors w-full text-left">
+          <i class="fas fa-shopping-cart mr-3"></i>Order
+          <span id="mobile-cart-count" class="bg-red-500 text-white text-xs px-2 py-1 rounded-full ml-2">0</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+</div>
+
+ 
+   <div class="container mx-auto px-4 py-8 ">
+        <div class="max-w-4xl mx-auto">
+            <!-- Back button -->
+            <button onclick="window.location.href='index.html'" 
+                    class="mb-6 text-pink-500 hover:text-pink-700">
+                ← Back to Menu
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Cart Summary -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <div id="cart-summary">
+                        <!-- Cart items will be loaded here by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Customer Details Form -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-2xl font-bold mb-4 text-center font-sanserif">Customer Details</h3>
+                    <form id="orderForm">
+                        <input type="text" name="name" placeholder="Full Name *" required 
+                               class="w-full p-3 border rounded mb-4">
+                        <input type="tel" name="phone" placeholder="Phone Number *" required 
+                               class="w-full p-3 border rounded mb-4">
+                        <input type="email" name="email" placeholder="Email" 
+                               class="w-full p-3 border rounded mb-4">
+                        <textarea name="address" placeholder="Delivery Address *" required 
+                                  class="w-full p-3 border rounded mb-4 h-24"></textarea>
+                        <textarea name="notes" placeholder="Special Instructions" 
+                                  class="w-full p-3 border rounded mb-6 h-20"></textarea>
+                        
+                        <button type="submit" 
+                                class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-800 font-medium">
+                            Confirm Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<script type="module" src="second.js"></script>
+</body>
+</html>
